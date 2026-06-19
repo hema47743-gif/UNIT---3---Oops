@@ -1,0 +1,60 @@
+import java.util.Scanner;
+class Vehicle {
+    String brand;
+    int year;
+    Vehicle(String a, int b) {
+        this.brand = a;
+        this.year = b;
+    }
+    void displayInfo() {
+        System.out.println("Brand: " + brand);
+        System.out.println("Year: " + year);
+    }
+}
+class Car extends Vehicle {
+    int numberOfDoors;
+    Car(String a, int b, int c) {
+        super(a, b);  
+        this.numberOfDoors = c;
+    }
+    void displayInfo() {
+        super.displayInfo(); 
+        System.out.println("Number of Doors: " + numberOfDoors);
+    }
+}
+class Bike extends Vehicle {
+    boolean hasGear;
+    Bike(String a, int b, boolean d) {
+        super(a, b);
+        this.hasGear = d;
+    }
+    void displayInfo() {
+        super.displayInfo();
+        System.out.println("Has Gear: " + hasGear);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter Car Brand:");
+        String carBrand = sc.nextLine();
+        System.out.println("Enter Car Year:");
+        int carYear = sc.nextInt();
+        System.out.println("Enter Number of Doors:");
+        int doors = sc.nextInt();
+        sc.nextLine(); 
+        Car p = new Car(carBrand, carYear, doors);
+        System.out.println("Enter Bike Brand:");
+        String bikeBrand = sc.nextLine();
+        System.out.println("Enter Bike Year:");
+        int bikeYear = sc.nextInt();
+        System.out.println("Does Bike have Gear? (true/false)");
+        boolean gear = sc.nextBoolean();
+        Bike v = new Bike(bikeBrand, bikeYear, gear);
+        System.out.println("\n--- Car Details ---");
+        p.displayInfo();
+        System.out.println("\n--- Bike Details ---");
+        v.displayInfo();
+        sc.close();
+    }
+}
